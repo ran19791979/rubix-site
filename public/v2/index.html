@@ -407,6 +407,72 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 
 </head>
 <body>
+<script>
+(function () {
+  var box = null, go = null, opener = null, off = [];
+  function make() {
+    var st = document.createElement('style');
+    st.textContent = '.wg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(4,5,8,0.78);font-family:Heebo,sans-serif;direction:rtl;text-align:right}'
+      + '.wg[hidden]{display:none}'
+      + '.wg-card{box-sizing:border-box;width:100%;max-width:400px;max-height:100%;overflow:auto;padding:20px;border:1px solid rgba(255,255,255,0.16);border-radius:24px;background:#111319;color:#FFFFFF;box-shadow:0 30px 80px -20px rgba(0,0,0,0.9)}'
+      + '.wg-top{display:flex;align-items:center;margin-bottom:16px}'
+      + '.wg-pic{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;background:#1D212B}'
+      + '.wg-name{flex:1;min-width:0;margin:0 12px;font-size:18px;font-weight:800;line-height:1.3;color:#FFFFFF}'
+      + '.wg-x{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.08);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}'
+      + '.wg-msg{margin:0 0 18px;padding:16px 18px;border-radius:18px 4px 18px 18px;background:#1D212B;font-size:17px;line-height:1.6}'
+      + '.wg-msg p{margin:0 0 8px}.wg-msg p:last-child{margin:0}.wg-nb{white-space:nowrap}'
+      + '.wg-go{display:flex;align-items:center;justify-content:center;min-height:54px;box-sizing:border-box;padding:14px 22px;border-radius:999px;background:#25D366;color:#07080C;font-weight:800;font-size:18px;text-decoration:none}'
+      + '.wg-go:active,.wg-x:active{transform:scale(0.97)}'
+      + '.wg-x:focus-visible,.wg-go:focus-visible{outline:2px solid #C8F45A;outline-offset:3px}'
+      + '@media (max-width:600px){.wg{align-items:flex-end}}'
+      + '@media (prefers-reduced-motion:no-preference){.wg-card{animation:wgIn .32s cubic-bezier(.2,.8,.2,1) both}}'
+      + '@keyframes wgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}';
+    document.head.appendChild(st);
+    box = document.createElement('div');
+    box.className = 'wg'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'wg-name'); box.setAttribute('aria-describedby', 'wg-msg');
+    box.innerHTML = '<div class="wg-card"><div class="wg-top"><img class="wg-pic" src="../media/rubi.webp?v=ada39f9c" alt="" width="52" height="52"><h2 class="wg-name" id="wg-name">רובי | <bdi>Rubix Solutions</bdi></h2>'
+      + '<button type="button" class="wg-x" aria-label="סגירה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>'
+      + '<div class="wg-msg" id="wg-msg"><p>היי, הגעתם לרובי <span class="wg-nb">מ-<bdi>Rubix Solutions</bdi></span> <span aria-hidden="true">👋</span></p><p>תודה שפניתם! אחזור אליכם בהקדם.</p><p>כתבו לי מתי נוח לכם לדבר, ונקבע שיחה.</p></div>'
+      + '<a class="wg-go">המשך לוואטסאפ</a></div>';
+    document.body.appendChild(box);
+    go = box.querySelector('.wg-go');
+    var x = box.querySelector('.wg-x');
+    x.addEventListener('click', close);
+    go.addEventListener('click', function () { setTimeout(close, 0); });
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === go ? x : go).focus(); }
+    });
+  }
+  function close() {
+    if (box.hidden) return;
+    box.hidden = true;
+    document.documentElement.style.overflow = '';
+    off.forEach(function (n) { n.inert = false; }); off = [];
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
+  }
+  // Links that already carry a message (?text=) go straight to WhatsApp.
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="https://wa.me/"]') : null;
+    if (!a || a === go || a.href.indexOf('text=') !== -1) return;
+    if (!box) make();
+    go.href = a.href;
+    if (a.target) { go.target = a.target; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
+    e.preventDefault();
+    opener = a;
+    box.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    off = Array.prototype.filter.call(document.body.children, function (n) { return n !== box && !n.inert; });
+    off.forEach(function (n) { n.inert = true; });
+    go.focus({ preventScroll: true });
+  });
+})();
+</script>
 <div id="dc-root">
 
 <div class="" style="--accent:#C8F45A;--bg:#050A18;--bg2:#081028;--card:#0C1632;--card2:#111D3E;--inset:#0A1329;--display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Heebo',system-ui,sans-serif;--glass:color-mix(in srgb,var(--card) 64%,transparent);--glass-edge:rgba(255,255,255,0.10);width:100%;min-height:100vh;background:var(--bg);overflow:hidden;overflow:clip">
