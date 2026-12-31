@@ -75,7 +75,7 @@ class Component extends DCLogic {
     } catch (e) { document.documentElement.classList.remove('rv-on'); }
   }
   vidsData() {
-    return [{"src": "../media/desk.mp4?v=545a95c9#t=0.5", "poster": "../media/desk-start.jpg?v=3af9e69a", "title": "מערכת לניהול תוכן ולקוחות"}, {"src": "../media/automation.mp4?v=1a67bd5e#t=0.5", "poster": "../media/automation-start.jpg?v=d308e178", "title": "אוטומציה שממיינת פניות לפי דחיפות"}, {"src": "../media/agent.mp4?v=688ddf9c#t=0.5", "poster": "../media/agent-start.jpg?v=5b3927f8", "title": "סוכן AI שבודק ומתקן תוכן"}, {"src": "../media/website.mp4?v=e01d7fb9#t=0.5", "poster": "../media/website-start.jpg?v=d6e0f613", "title": "אתר עם אוטומציה מובנית"}];
+    return [{"src": "../media/desk.mp4?v=ffdfe6cd", "poster": "../media/desk-start.jpg?v=6a97595b", "title": "מערכת לניהול תוכן ולקוחות"}, {"src": "../media/automation.mp4?v=a53a2e85", "poster": "../media/automation-start.jpg?v=ee53b78a", "title": "אוטומציה שממיינת פניות לפי דחיפות"}, {"src": "../media/agent.mp4?v=21c126ed", "poster": "../media/agent-start.jpg?v=cb814b0a", "title": "סוכן AI שבודק ומתקן תוכן"}, {"src": "../media/website.mp4?v=689fb4b9", "poster": "../media/website-start.jpg?v=b6f6a44a", "title": "אתר עם אוטומציה מובנית"}];
   }
   buildViewer() {
     if (this.vv) return this.vv;
@@ -95,7 +95,6 @@ class Component extends DCLogic {
     const fab = document.querySelector('a.fab'); const waA = vv.querySelector('.vv-wa');
     if (fab && fab.href) waA.href = fab.href; else waA.href = '#contact';
     waA.addEventListener('click', () => this.closeVideo());
-    v.addEventListener('loadedmetadata', () => { if (v.currentTime < 0.5) { try { v.currentTime = 0.5; } catch (e) {} } });
     v.addEventListener('playing', () => { spin.hidden = true; });
     v.addEventListener('waiting', () => { spin.hidden = false; });
     v.addEventListener('pause', () => { spin.hidden = true; });
