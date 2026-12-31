@@ -168,6 +168,62 @@ document.addEventListener('click', (e) => {
 });
 '''
 
+# WhatsApp greeting: regular WhatsApp can't answer automatically, so the greeting is shown on the site.
+wa_greet = r'''
+// A tap on a plain WhatsApp link first opens a small card with Rubi's greeting, and its button goes on
+// to WhatsApp. Links that already carry a message (?text=) go straight there. Without <dialog> support
+// nothing is intercepted, and the link works as usual.
+(function () {
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  let d = null;
+  function make() {
+    const st = document.createElement('style');
+    st.textContent = '.wg{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(400px,calc(100vw - 32px));height:fit-content;max-height:calc(100vh - 32px);overflow:auto;padding:20px;border:1px solid rgba(255,255,255,0.16);border-radius:24px;background:#111319;color:#FFFFFF;font-family:Heebo,sans-serif;direction:rtl;text-align:right;box-shadow:0 30px 80px -20px rgba(0,0,0,0.9)}'
+      + '.wg::backdrop{background:rgba(4,5,8,0.78)}'
+      + '.wg-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}'
+      + '.wg-pic{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;background:#1D212B}'
+      + '.wg-name{flex:1;min-width:0;margin:0;font-size:18px;font-weight:800;line-height:1.3}'
+      + '.wg-x{flex:none;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.08);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}'
+      + '.wg-msg{margin:0 0 18px;padding:16px 18px;border-radius:18px 4px 18px 18px;background:#1D212B;font-size:17px;line-height:1.6}'
+      + '.wg-msg p{margin:0 0 8px}.wg-msg p:last-child{margin:0}.wg-nb{white-space:nowrap}'
+      + '.wg-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;box-sizing:border-box;padding:14px 22px;border-radius:999px;background:#25D366;color:#07080C;font-weight:800;font-size:18px;text-decoration:none}'
+      + '.wg-go:active,.wg-x:active{transform:scale(0.97)}'
+      + '.wg-x:focus-visible,.wg-go:focus-visible{outline:2px solid #C8F45A;outline-offset:3px}'
+      + '@media (max-width:600px){.wg{margin:auto auto max(16px,env(safe-area-inset-bottom))}}'
+      + '@media (prefers-reduced-motion:no-preference){.wg[open]{animation:wgIn .32s cubic-bezier(.2,.8,.2,1) both}}'
+      + '@keyframes wgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}';
+    document.head.appendChild(st);
+    d = document.createElement('dialog');
+    d.className = 'wg'; d.setAttribute('aria-labelledby', 'wg-name'); d.setAttribute('aria-describedby', 'wg-msg');
+    d.innerHTML = '<div class="wg-top"><img class="wg-pic" src="media/rubi.webp" alt="" width="52" height="52"><h2 class="wg-name" id="wg-name">רובי | <bdi>Rubix Solutions</bdi></h2>'
+      + '<button type="button" class="wg-x" aria-label="סגירה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>'
+      + '<div class="wg-msg" id="wg-msg"><p>היי, הגעתם לרובי <span class="wg-nb">מ-<bdi>Rubix Solutions</bdi></span> <span aria-hidden="true">👋</span></p><p>תודה שפניתם! אחזור אליכם בהקדם.</p><p>כתבו לי מתי נוח לכם לדבר, ונקבע שיחה.</p></div>'
+      + '<a class="wg-go" autofocus>המשך לוואטסאפ</a>';
+    document.body.appendChild(d);
+    d.querySelector('.wg-x').addEventListener('click', () => d.close());
+    d.querySelector('.wg-go').addEventListener('click', () => { setTimeout(() => d.close(), 0); });
+    d.addEventListener('click', (e) => {
+      if (e.target !== d) return;
+      const r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
+    d.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  }
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="https://wa.me/"]') : null;
+    if (!a || a.classList.contains('wg-go') || a.href.includes('text=')) return;
+    if (!d) make();
+    const go = d.querySelector('.wg-go');
+    go.href = a.href;
+    if (a.target) { go.target = a.target; go.rel = 'noopener'; } else { go.removeAttribute('target'); go.removeAttribute('rel'); }
+    e.preventDefault();
+    document.documentElement.style.overflow = 'hidden';
+    d.showModal();
+  });
+})();
+'''
+
 title = re.search(r'<title>(.*?)</title>', src).group(1)
 # link previews (WhatsApp, Facebook, LinkedIn). Change SITE when the real domain is connected.
 SITE = 'https://rubix-site-two.vercel.app'
@@ -214,7 +270,7 @@ html = f'''<!doctype html>
 </body>
 </html>
 '''
-appjs = morph + '\n' + runtime + '\n' + contact_fix
+appjs = morph + '\n' + runtime + '\n' + contact_fix + '\n' + wa_greet
 # cache-busting: media is cached for a week, so every reference carries the file's content hash
 import hashlib
 def _ver(m):
