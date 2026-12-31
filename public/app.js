@@ -470,6 +470,8 @@ class Component extends DCLogic {
         // scroll reveal: an element that already appeared keeps its 'rv-in' class
         if (from.classList && from.classList.contains('rv-in') && to.classList) to.classList.add('rv-in');
         if (from.isEqualNode(to)) return false;
+        // the form's messages and marked fields are set by the form code below, not by the template
+        if (from.id === 'form-status' || (from.classList && (from.classList.contains('f-err') || from.classList.contains('field') || from.classList.contains('send')))) return false;
         // never wipe what a visitor is typing
         if ((from.tagName === 'TEXTAREA' || (from.tagName === 'INPUT' && from.type !== 'range')) && !to.hasAttribute('value')) to.value = from.value;
         return true;
@@ -492,51 +494,73 @@ class Component extends DCLogic {
 })();
 
 
-// contact form: "שליחה" sends the details to Rubi's email.
-// Path: Make webhook -> Gmail (scenario "Rubix – פניות מהאתר למייל", team 2109855).
-// Sent as a simple form POST in no-cors mode: no preflight, so the browser
-// never blocks it; the reply can't be read, so a network error is the only
-// failure we see, and then WhatsApp opens with the details as a fallback.
+// contact form: "שליחה" sends the details to Rubi.
+// Path: Make webhook -> Google Sheet row (backup) -> Gmail -> reply {"ok":true} (scenario "Rubix – פניות מהאתר למייל", team 2109855).
+// "Thank you" is shown only for that reply, which Make sends after the email went out. Anything else
+// (an error, no network, a plain "Accepted" from a scenario that is off) keeps the details in the form
+// and offers to send them on WhatsApp, so a lead is never lost without the visitor knowing.
 const LEAD_HOOK = 'https://hook.eu1.make.com/tv1vcdizrzi9hng3xu05hfoivaluh36r';
-function formToast(msg, ms) {
-  let t = document.getElementById('form-toast');
-  if (!t) { t = document.createElement('div'); t.id = 'form-toast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:300;background:#111319;color:#fff;font:700 16px Heebo,sans-serif;padding:14px 20px;border-radius:14px;border:1px solid rgba(255,255,255,0.16);box-shadow:0 20px 50px -14px rgba(0,0,0,0.85);max-width:calc(100vw - 32px);text-align:center'; document.body.appendChild(t); }
-  t.textContent = msg; t.hidden = false;
-  clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, ms || 2800);
+const LEAD_TIMEOUT = 20000;
+let leadSending = false; // one lead per click, even if the page re-renders while it is being sent
+const $f = (id) => document.getElementById(id);
+const fieldVal = (id) => (($f(id) || {}).value || '').trim();
+function fieldError(id, msg) {
+  const el = $f(id), err = $f(id + '-err');
+  if (!el || !err) return;
+  if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  err.textContent = msg || ''; err.hidden = !msg;
 }
-document.addEventListener('click', (e) => {
+// Israeli numbers (0541234567, 04-6543210, +972...) or a full international number that starts with +
+function phoneOk(v) {
+  let d = v.replace(/\D/g, '');
+  if (/^(972|00972)/.test(d)) d = '0' + d.replace(/^(00)?9720?/, '');
+  return /^0\d{8,9}$/.test(d) || (/^\s*\+/.test(v) && d.length >= 8 && d.length <= 15);
+}
+function formStatus(kind, msg, link) {
+  const box = $f('form-status'); if (!box) return;
+  box.textContent = ''; box.removeAttribute('data-kind');
+  if (!msg) return;
+  box.setAttribute('data-kind', kind);
+  const p = document.createElement('p'); p.textContent = msg; box.appendChild(p);
+  if (link) { const a = document.createElement('a'); a.href = link.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = link.text; box.appendChild(a); }
+}
+function checkField(id) {
+  const v = fieldVal(id);
+  if (id === 'f-name') return v ? '' : 'חסר השם שלכם';
+  if (id === 'f-phone') return !v ? 'חסר מספר טלפון' : phoneOk(v) ? '' : 'המספר לא נראה תקין. למשל 0541234567';
+  return v ? '' : 'כתבו במשפט מה הייתם רוצים לבנות';
+}
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el && el.id && el.getAttribute('aria-invalid') === 'true' && !checkField(el.id)) fieldError(el.id, '');
+});
+document.addEventListener('click', async (e) => {
   const b = e.target && e.target.closest ? e.target.closest('button.send') : null;
-  if (!b || b.disabled) return;
-  const v = (id) => ((document.getElementById(id) || {}).value || '').trim();
-  const name = v('f-name'), mail = v('f-email'), need = v('f-need'), phone = v('f-phone');
-  const hasMail = !!document.getElementById('f-email');
-  const needPhone = !hasMail && !!document.getElementById('f-phone');
-  if (!name || (hasMail && !mail) || (needPhone && !phone) || !need) {
-    formToast(hasMail ? 'נא למלא שם, מייל ומה הייתם רוצים לבנות' : 'נא למלא שם, טלפון ומה הייתם רוצים לבנות');
+  if (!b || leadSending) return;
+  const ids = ['f-name', 'f-phone', 'f-need'];
+  formStatus();
+  const bad = ids.filter((id) => { const m = checkField(id); fieldError(id, m); return m; });
+  if (bad.length) { $f(bad[0]).focus(); return; }
+  const name = fieldVal('f-name'), phone = fieldVal('f-phone'), need = fieldVal('f-need');
+  const data = new URLSearchParams({ name, phone, need, page: location.href });
+  if (fieldVal('f-website')) data.set('website', fieldVal('f-website'));
+  const label = b.textContent;
+  leadSending = true; b.disabled = true; b.textContent = 'שולח...';
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), LEAD_TIMEOUT);
+  let sent = false;
+  try {
+    const r = await fetch(LEAD_HOOK, { method: 'POST', body: data, signal: ctl.signal });
+    sent = r.ok && JSON.parse(await r.text()).ok === true;
+  } catch (err) { sent = false; }
+  clearTimeout(timer);
+  leadSending = false; b.disabled = false; b.textContent = label;
+  if (sent) {
+    ids.forEach((id) => { $f(id).value = ''; });
+    formStatus('ok', 'תודה! הפרטים הגיעו אליי ואחזור אליכם בהקדם.');
     return;
   }
-  const data = new URLSearchParams({ name, need, page: location.href });
-  if (phone) data.set('phone', phone);
-  if (mail) data.set('email', mail);
-  if (v('f-biz')) data.set('biz', v('f-biz'));
-  if (v('f-website')) data.set('website', v('f-website'));
-  const label = b.textContent;
-  b.disabled = true; b.textContent = 'שולח...';
-  fetch(LEAD_HOOK, { method: 'POST', mode: 'no-cors', body: data })
-    .then(() => {
-      ['f-name', 'f-email', 'f-phone', 'f-biz', 'f-need'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ''; });
-      formToast('תודה! הפרטים הגיעו אליי, ואחזור אליכם בהקדם.', 5000);
-    })
-    .catch(() => {
-      formToast('השליחה לא הצליחה, אז פתחתי וואטסאפ עם הפרטים.', 5000);
-      const lines = ['היי רובי, אשמח לשמוע עוד.', 'שם: ' + name];
-      if (mail) lines.push('מייל: ' + mail);
-      if (phone) lines.push('טלפון: ' + phone);
-      if (v('f-biz')) lines.push('עסק: ' + v('f-biz'));
-      lines.push('מה אני רוצה לבנות: ' + need);
-      const wa = document.querySelector('a.fab');
-      const base = wa ? wa.href.split('?')[0] : 'https://wa.me/972547714300';
-      window.open(base + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-    })
-    .finally(() => { b.disabled = false; b.textContent = label; });
+  const wa = document.querySelector('a.fab');
+  const base = wa ? wa.href.split('?')[0] : 'https://wa.me/972547714300';
+  const text = ['היי רובי', 'שם: ' + name, 'טלפון: ' + phone, 'מה אני רוצה לבנות: ' + need].join('\n');
+  formStatus('fail', 'השליחה לא הצליחה. הפרטים שלכם עדיין כאן ואפשר לשלוח אותם בוואטסאפ.', { href: base + '?text=' + encodeURIComponent(text), text: 'שליחת הפרטים בוואטסאפ' });
 });

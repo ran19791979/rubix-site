@@ -153,6 +153,15 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 }
 /* focus: soft ring, not a hard outline */
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.f-err{font-size:16px;line-height:1.4;font-weight:600;color:#FFB4A8}
+.field[aria-invalid="true"],.field[aria-invalid="true"]:focus{border-color:#FF8A7A !important}
+.field[aria-invalid="true"]:focus{box-shadow:0 0 0 4px rgba(255,138,122,0.22)}
+#f-phone{text-align:right}
+#form-status:empty{display:none}
+#form-status{padding:16px 18px;border-radius:16px;font-size:17px;line-height:1.5;color:#FFFFFF;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16)}
+#form-status[data-kind="ok"]{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+#form-status[data-kind="fail"]{border-color:#FF8A7A}
+#form-status a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .field:focus{outline:none !important;border-color:color-mix(in srgb,var(--accent) 70%,transparent) !important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
 /* entrances: transform + opacity only */
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -169,7 +178,8 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 .panel-in{animation:panelIn var(--t-spring) var(--spring) both}
 .faq-a{animation:fadeDown 420ms var(--spring) both}
 .icon-in{animation:iconIn 420ms var(--spring) both}
-.menu-sheet{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);transform-origin:top center;animation:sheetDown var(--t-bounce) var(--spring-bounce) both}
+/* the open menu floats over the page: if it took up room in the header, closing it would move the page and links would land past their heading */
+.menu-sheet{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;background:var(--bg);border-bottom:1px solid rgba(255,255,255,0.22);box-shadow:0 30px 60px -20px rgba(0,0,0,0.9);transform-origin:top center;animation:sheetDown var(--t-bounce) var(--spring-bounce) both}
 .menu-sheet>*{animation:rise 520ms var(--spring) both}
 .menu-sheet>*:nth-child(2){animation-delay:30ms}.menu-sheet>*:nth-child(3){animation-delay:60ms}.menu-sheet>*:nth-child(4){animation-delay:90ms}.menu-sheet>*:nth-child(5){animation-delay:120ms}.menu-sheet>*:nth-child(6){animation-delay:150ms}.menu-sheet>*:nth-child(7){animation-delay:180ms}.menu-sheet>*:nth-child(8){animation-delay:210ms}
 .calm .rise,.calm .panel-in,.calm .faq-a,.calm .icon-in,.calm .menu-sheet,.calm .menu-sheet>*{animation:none !important}
@@ -280,15 +290,23 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 .calm .sv-in{transition:none;transform:none !important}.calm .sv-back{transform:none}.calm .sv-card[data-flipped="true"] .sv-front,.calm .sv-card:not([data-flipped="true"]) .sv-back{opacity:0}
 /* what I build: four small tiles with an icon each (no commas). Phones first: two by two, full width */
 .hero-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,max-content);gap:10px}
-.hero-tiles li{display:flex;align-items:center;gap:10px;padding:12px 18px 12px 20px;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);font-size:19px;font-weight:700;line-height:1.2;color:#FFFFFF;white-space:nowrap}
+.hero-tiles a{display:flex;align-items:center;gap:10px;height:100%;min-height:48px;padding:12px 18px 12px 20px;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);font-size:19px;font-weight:700;line-height:1.2;color:#FFFFFF;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s ease,background .15s ease}
+.hero-tiles a:active{background:rgba(255,255,255,0.12)}
+@media (hover:hover) and (pointer:fine){.hero-tiles a:hover{border-color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.09)}}
+/* the card a tile led to is marked, so it is clear where you landed */
+.sv-card:target .sv-face{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.hi{display:flex;align-items:center;gap:14px}
+.hi img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.hi p{font-size:clamp(21px,2vw,26px);font-weight:700;line-height:1.2;color:#FFFFFF}
 .hero-tiles svg{width:22px;height:22px;flex:none;color:#D2D5DE}
 @media (max-width:820px){
   .hero-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .hero-tiles li{padding:12px 14px;font-size:17px;gap:9px;border-radius:14px;white-space:normal}
+  .hi img{width:56px;height:56px}
+  .hero-tiles a{padding:12px 14px;font-size:17px;gap:9px;border-radius:14px;white-space:normal}
   .hero-tiles svg{width:20px;height:20px}
 }
 @media (max-width:360px){
-  .hero-tiles li{padding:10px;font-size:15.5px;gap:7px}
+  .hero-tiles a{padding:10px;font-size:15.5px;gap:7px}
   .hero-tiles svg{width:18px;height:18px}
 }
 /* footer: the same four words as one small line, dots drawn between them */
@@ -314,6 +332,7 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 .seg{display:inline-flex;align-self:flex-start;gap:6px;padding:6px;border-radius:999px;background:var(--card);border:1px solid rgba(255,255,255,0.12)}
 .seg-b{border:0;cursor:pointer;font-family:var(--display);font-weight:800;font-size:17px;padding:12px 20px;border-radius:999px;min-height:46px}
 .me-row{display:flex;align-items:center;gap:22px}
+.me-txt h3{margin:0 0 8px;font-size:24px;font-weight:800;line-height:1.25;color:#FFFFFF}
 .me-pic{width:120px;height:120px;flex:none;border-radius:50%;padding:3px;background:rgba(255,255,255,0.18)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .step{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:22px;background:var(--glass);border:1px solid var(--glass-edge)}
@@ -437,12 +456,12 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
   <div class="hero stack" style="position:relative;max-width:1280px;margin:0 auto;padding:120px 32px 110px;display:flex;gap:64px;align-items:center;flex-wrap:wrap">
 
     <div style="flex:1 1 540px;min-width:0;max-width:900px;display:flex;flex-direction:column;gap:28px">
-      <div class="rise" style="--d:0ms;display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.05);color:#D2D5DE;font-weight:700;font-size:16px">
-        <span class="live" style="width:8px;height:8px;border-radius:50%;background:#D2D5DE"></span>
-        פתוח לפרויקטים חדשים
+      <div class="hi rise" style="--d:0ms">
+        <img src="media/rubi-face.webp?v=0006b180" alt="" width="64" height="64" decoding="async">
+        <p>היי אני רובי</p>
       </div>
       <h1 class="rise" style="--d:70ms;font-size:clamp(44px,6.6vw,92px);font-weight:800;line-height:1.04;letter-spacing:-0.025em;color:#FFFFFF">העסק שלכם עובד<br><span style="color:var(--accent)">גם כשאתם לא</span></h1>
-      <ul class="hero-tiles rise" style="--d:105ms"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7"></path><path d="M20 4v4.7h-4.7"></path><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3"></path><path d="M4 20v-4.7h4.7"></path></svg>אוטומציות</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>מערכות ניהול</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"></path><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>פתרונות AI</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"></rect><path d="M2.5 8h15"></path><rect x="15" y="10" width="6.5" height="10" rx="1.6"></rect></svg>אתרים</li></ul>
+      <ul class="hero-tiles rise" style="--d:105ms"><li><a href="#sv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7"></path><path d="M20 4v4.7h-4.7"></path><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3"></path><path d="M4 20v-4.7h4.7"></path></svg>אוטומציות</a></li><li><a href="#sv0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>מערכות ניהול</a></li><li><a href="#sv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"></path><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>פתרונות AI</a></li><li><a href="#sv3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"></rect><path d="M2.5 8h15"></path><rect x="15" y="10" width="6.5" height="10" rx="1.6"></rect></svg>אתרים</a></li></ul>
       <p class="rise" style="--d:210ms;font-size:clamp(19px,1.6vw,22px);line-height:1.7;color:#C4C8D2;max-width:600px">העבודה שחוזרת על עצמה כל יום בעסק שלכם יכולה לרוץ לבד. אני מתאים לעסקים קטנים את הכלים שעושים אותה ומלווה אתכם עד שהם נכנסים לשגרה.</p>
       <div class="rise" style="--d:280ms;display:flex;gap:14px;flex-wrap:wrap;padding-top:4px">
         <a class="cta" href="#contact" style="padding:18px 34px;border-radius:999px;font-weight:800;font-size:19px">לשיחת היכרות חינם</a>
@@ -678,7 +697,7 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
   </div>
   <div class="me-row rv">
     <div class="me-pic"><img src="media/rubi.webp?v=ada39f9c" alt="רובי יניר פרקש" width="360" height="360" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div>
-    <p style="font-size:18px;line-height:1.65;color:#D2D5DE">אני מפתח לעסקים מערכות שעושות את העבודה החוזרת במקומם. לפני כל פרויקט אני לומד איך העסק עובד ואיפה הולך הזמן, ורק אחר כך ניגש לעבודה. שנים בחינוך לימדו אותי להסביר בפשטות, ולכן המערכות שלי נשארות בשימוש גם אחרי שאני יוצא מהתמונה.</p>
+    <div class="me-txt"><h3>רובי יניר פרקש</h3><p style="font-size:18px;line-height:1.65;color:#D2D5DE">אני מפתח לעסקים מערכות שעושות את העבודה החוזרת במקומם. לפני כל פרויקט אני לומד איך העסק עובד ואיפה הולך הזמן, ורק אחר כך ניגש לעבודה. שנים בחינוך לימדו אותי להסביר בפשטות, ולכן המערכות שלי נשארות בשימוש גם אחרי שאני יוצא מהתמונה.</p></div>
   </div>
   <ol class="steps">
     <li class="step rv"><span class="st-n">1</span><div class="st-b"><div class="st-h"><h3>שיחת היכרות</h3><span>חינם</span></div><p>מספרים לי מה מציק ואני אומר בכנות אם יש פתרון ששווה את הזמן והכסף.</p></div></li>
@@ -769,19 +788,23 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px">
         <div style="display:flex;flex-direction:column;gap:8px">
           <label for="f-name" style="font-size:17px;font-weight:700;color:#D2D5DE">שם*</label>
-          <input id="f-name" type="text" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent)" class="field">
+          <input id="f-name" type="text" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent)" class="field" aria-required="true" aria-describedby="f-name-err" autocomplete="name">
+          <p id="f-name-err" class="f-err" hidden=""></p>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <label for="f-phone" style="font-size:17px;font-weight:700;color:#D2D5DE">טלפון*</label>
-          <input id="f-phone" type="tel" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent)" class="field">
+          <input id="f-phone" type="tel" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent)" class="field" aria-required="true" aria-describedby="f-phone-err" inputmode="tel" autocomplete="tel" dir="ltr">
+          <p id="f-phone-err" class="f-err" hidden=""></p>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <label for="f-need" style="font-size:17px;font-weight:700;color:#D2D5DE">מה הייתם רוצים לבנות?*</label>
-        <textarea id="f-need" rows="3" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent);resize:vertical" class="field"></textarea>
+        <textarea id="f-need" rows="3" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent);resize:vertical" class="field" aria-required="true" aria-describedby="f-need-err"></textarea>
+        <p id="f-need-err" class="f-err" hidden=""></p>
         <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
       </div>
       <button type="button" class="send press" style="align-self:flex-start;border:none;background:var(--accent);color:var(--bg);padding:18px 42px;border-radius:999px;font-family:var(--display);font-weight:800;font-size:19px;cursor:pointer">שליחה</button>
+      <div id="form-status" role="status" aria-live="polite"></div>
       <p style="font-size:15px;line-height:1.5;color:#A9ADBA">הפרטים מגיעים ישירות אליי, ואחזור אליכם בהקדם.</p>
     </div>
   </div>
@@ -881,12 +904,12 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
   <div class="hero stack" style="position:relative;max-width:1280px;margin:0 auto;padding:120px 32px 110px;display:flex;gap:64px;align-items:center;flex-wrap:wrap">
 
     <div style="flex:1 1 540px;min-width:0;max-width:900px;display:flex;flex-direction:column;gap:28px">
-      <div class="rise" style="--d:0ms;display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.05);color:#D2D5DE;font-weight:700;font-size:16px">
-        <span class="live" style="width:8px;height:8px;border-radius:50%;background:#D2D5DE"></span>
-        פתוח לפרויקטים חדשים
+      <div class="hi rise" style="--d:0ms">
+        <img src="media/rubi-face.webp?v=0006b180" alt="" width="64" height="64" decoding="async">
+        <p>היי אני רובי</p>
       </div>
       <h1 class="rise" style="--d:70ms;font-size:clamp(44px,6.6vw,92px);font-weight:800;line-height:1.04;letter-spacing:-0.025em;color:#FFFFFF">העסק שלכם עובד<br><span style="color:var(--accent)">גם כשאתם לא</span></h1>
-      <ul class="hero-tiles rise" style="--d:105ms"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7"></path><path d="M20 4v4.7h-4.7"></path><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3"></path><path d="M4 20v-4.7h4.7"></path></svg>אוטומציות</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>מערכות ניהול</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"></path><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>פתרונות AI</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"></rect><path d="M2.5 8h15"></path><rect x="15" y="10" width="6.5" height="10" rx="1.6"></rect></svg>אתרים</li></ul>
+      <ul class="hero-tiles rise" style="--d:105ms"><li><a href="#sv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7"></path><path d="M20 4v4.7h-4.7"></path><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3"></path><path d="M4 20v-4.7h4.7"></path></svg>אוטומציות</a></li><li><a href="#sv0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>מערכות ניהול</a></li><li><a href="#sv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"></path><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>פתרונות AI</a></li><li><a href="#sv3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"></rect><path d="M2.5 8h15"></path><rect x="15" y="10" width="6.5" height="10" rx="1.6"></rect></svg>אתרים</a></li></ul>
       <p class="rise" style="--d:210ms;font-size:clamp(19px,1.6vw,22px);line-height:1.7;color:#C4C8D2;max-width:600px">העבודה שחוזרת על עצמה כל יום בעסק שלכם יכולה לרוץ לבד. אני מתאים לעסקים קטנים את הכלים שעושים אותה ומלווה אתכם עד שהם נכנסים לשגרה.</p>
       <div class="rise" style="--d:280ms;display:flex;gap:14px;flex-wrap:wrap;padding-top:4px">
         <a class="cta" href="#contact" style="padding:18px 34px;border-radius:999px;font-weight:800;font-size:19px">לשיחת היכרות חינם</a>
@@ -1269,7 +1292,7 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
   </div>
   <div class="me-row rv">
     <div class="me-pic"><img src="media/rubi.webp?v=ada39f9c" alt="רובי יניר פרקש" width="360" height="360" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block"></div>
-    <p style="font-size:18px;line-height:1.65;color:#D2D5DE">אני מפתח לעסקים מערכות שעושות את העבודה החוזרת במקומם. לפני כל פרויקט אני לומד איך העסק עובד ואיפה הולך הזמן, ורק אחר כך ניגש לעבודה. שנים בחינוך לימדו אותי להסביר בפשטות, ולכן המערכות שלי נשארות בשימוש גם אחרי שאני יוצא מהתמונה.</p>
+    <div class="me-txt"><h3>רובי יניר פרקש</h3><p style="font-size:18px;line-height:1.65;color:#D2D5DE">אני מפתח לעסקים מערכות שעושות את העבודה החוזרת במקומם. לפני כל פרויקט אני לומד איך העסק עובד ואיפה הולך הזמן, ורק אחר כך ניגש לעבודה. שנים בחינוך לימדו אותי להסביר בפשטות, ולכן המערכות שלי נשארות בשימוש גם אחרי שאני יוצא מהתמונה.</p></div>
   </div>
   <ol class="steps">
     <li class="step rv"><span class="st-n">1</span><div class="st-b"><div class="st-h"><h3>שיחת היכרות</h3><span>חינם</span></div><p>מספרים לי מה מציק ואני אומר בכנות אם יש פתרון ששווה את הזמן והכסף.</p></div></li>
@@ -1370,19 +1393,23 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px">
         <div style="display:flex;flex-direction:column;gap:8px">
           <label for="f-name" style="font-size:17px;font-weight:700;color:#D2D5DE">שם*</label>
-          <input id="f-name" type="text" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent)" class="field">
+          <input id="f-name" type="text" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent)" class="field" aria-required="true" aria-describedby="f-name-err" autocomplete="name">
+          <p id="f-name-err" class="f-err" hidden></p>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <label for="f-phone" style="font-size:17px;font-weight:700;color:#D2D5DE">טלפון*</label>
-          <input id="f-phone" type="tel" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent)" class="field">
+          <input id="f-phone" type="tel" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent)" class="field" aria-required="true" aria-describedby="f-phone-err" inputmode="tel" autocomplete="tel" dir="ltr">
+          <p id="f-phone-err" class="f-err" hidden></p>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <label for="f-need" style="font-size:17px;font-weight:700;color:#D2D5DE">מה הייתם רוצים לבנות?*</label>
-        <textarea id="f-need" rows="3" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent);resize:vertical" class="field"></textarea>
+        <textarea id="f-need" rows="3" style="padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:color-mix(in srgb,var(--bg) 70%,transparent);resize:vertical" class="field" aria-required="true" aria-describedby="f-need-err" ></textarea>
+        <p id="f-need-err" class="f-err" hidden></p>
         <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
       </div>
       <button type="button" class="send press" style="align-self:flex-start;border:none;background:var(--accent);color:var(--bg);padding:18px 42px;border-radius:999px;font-family:var(--display);font-weight:800;font-size:19px;cursor:pointer">שליחה</button>
+      <div id="form-status" role="status" aria-live="polite"></div>
       <p style="font-size:15px;line-height:1.5;color:#A9ADBA">הפרטים מגיעים ישירות אליי, ואחזור אליכם בהקדם.</p>
     </div>
   </div>
