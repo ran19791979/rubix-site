@@ -326,7 +326,7 @@ class Component extends DCLogic {
     const digits = phone.replace(/[^0-9]/g, '');
     const phoneDisplay = digits.length === 10 ? digits.slice(0, 3) + ' ' + digits.slice(3, 6) + ' ' + digits.slice(6) : phone;
     const intl = this.waNumber();
-    const email = String(p.email ?? 'ryanir2608@gmail.com');
+    const email = String(p.email ?? 'rubix.on.it@gmail.com');
     const on = (v) => v === undefined || v === null ? true : !!v;
     const tabFor = (idx) => {
       const act = this.state.story === idx;
@@ -426,7 +426,7 @@ class Component extends DCLogic {
 }
 
 (function () {
-  const props = {"accent": "#C8F45A", "theme": "כחול עמוק", "headingFont": "SF Pro (מערכת)", "heroWords": "", "phone": "0547714300", "email": "ryanir2608@gmail.com", "showTools": false, "showWork": true, "showStories": true, "showRoi": true, "showAbout": true, "showFaq": true, "showPricing": false, "showTestimonials": true, "showWhatsapp": true, "animations": true};
+  const props = {"accent": "#C8F45A", "theme": "כחול עמוק", "headingFont": "SF Pro (מערכת)", "heroWords": "", "phone": "0547714300", "email": "rubix.on.it@gmail.com", "showTools": false, "showWork": true, "showStories": true, "showRoi": true, "showAbout": true, "showFaq": true, "showPricing": false, "showTestimonials": true, "showWhatsapp": true, "animations": true};
   const comp = new Component(props);
   const tpl = document.getElementById('dc-tpl');
   const root = document.getElementById('dc-root');
