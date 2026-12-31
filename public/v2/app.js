@@ -95,7 +95,8 @@ class Component extends DCLogic {
     const spin = vv.querySelector('.vv-spin');
     const snd = vv.querySelector('.vv-sound');
     const waA = vv.querySelector('.vv-wa');
-    waA.href = '#wa';
+    const fab = document.querySelector('a.fab');
+    waA.href = document.getElementById('wa') || !fab ? '#wa' : fab.getAttribute('href');
     waA.addEventListener('click', () => this.closeVideo());
     v.addEventListener('playing', () => { spin.hidden = true; });
     v.addEventListener('waiting', () => { spin.hidden = false; });
@@ -392,7 +393,8 @@ class Component extends DCLogic {
       word,
       phoneDisplay, email,
       telHref: 'tel:+' + intl,
-      waHref: '#wa', // the greeting card (tools/build.py); only the card links to WhatsApp
+      // the greeting card (tools/build.py); a phone that kept an older page without the card still gets WhatsApp
+      waHref: document.getElementById('wa') ? '#wa' : 'https://wa.me/' + intl,
       mailHref: 'mailto:' + email,
       showTools: on(p.showTools), showWork: on(p.showWork), showStories: on(p.showStories),
       showAnalyzer: on(p.showAnalyzer), showRoi: on(p.showRoi), showAbout: on(p.showAbout),
