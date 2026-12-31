@@ -89,13 +89,13 @@ class Component extends DCLogic {
     if (cs) { vv.style.setProperty('--accent', cs.getPropertyValue('--accent').trim() || '#C8F45A'); vv.style.setProperty('--bg', cs.getPropertyValue('--bg').trim() || '#07080C'); }
     vv.innerHTML = '<button type="button" class="vv-x" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>'
       + '<div class="vv-box"><div class="vv-title"></div><div class="vv-frame"><video class="vv-video" playsinline webkit-playsinline controls preload="none"></video><div class="vv-spin"></div><button type="button" class="vv-sound" hidden>🔊 הפעלת סאונד</button></div>'
-      + '<div class="vv-ctas"><a class="cta vv-wa" target="_blank" rel="noopener">דברו איתי בוואטסאפ</a><a class="ghost-strong vv-cta" href="#contact">או השאירו פרטים</a></div></div>';
+      + '<div class="vv-ctas"><a class="cta vv-wa">דברו איתי בוואטסאפ</a><a class="ghost-strong vv-cta" href="#contact">או השאירו פרטים</a></div></div>';
     document.body.appendChild(vv);
     const v = vv.querySelector('video');
     const spin = vv.querySelector('.vv-spin');
     const snd = vv.querySelector('.vv-sound');
-    const fab = document.querySelector('a.fab'); const waA = vv.querySelector('.vv-wa');
-    if (fab && fab.href) waA.href = fab.href; else waA.href = '#contact';
+    const waA = vv.querySelector('.vv-wa');
+    waA.href = '#wa';
     waA.addEventListener('click', () => this.closeVideo());
     v.addEventListener('playing', () => { spin.hidden = true; });
     v.addEventListener('waiting', () => { spin.hidden = false; });
@@ -392,7 +392,7 @@ class Component extends DCLogic {
       word,
       phoneDisplay, email,
       telHref: 'tel:+' + intl,
-      waHref: 'https://wa.me/' + intl,
+      waHref: '#wa', // the greeting card (tools/build.py); only the card links to WhatsApp
       mailHref: 'mailto:' + email,
       showTools: on(p.showTools), showWork: on(p.showWork), showStories: on(p.showStories),
       showAnalyzer: on(p.showAnalyzer), showRoi: on(p.showRoi), showAbout: on(p.showAbout),
@@ -535,8 +535,8 @@ document.addEventListener('click', (e) => {
       if (phone) lines.push('טלפון: ' + phone);
       if (v('f-biz')) lines.push('עסק: ' + v('f-biz'));
       lines.push('מה אני רוצה לבנות: ' + need);
-      const wa = document.querySelector('a.fab');
-      const base = wa ? wa.href.split('?')[0] : 'https://wa.me/972547714300';
+      const wa = document.querySelector('a.wg-go');
+      const base = wa ? wa.href : 'https://wa.me/972547714300';
       window.open(base + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     })
     .finally(() => { b.disabled = false; b.textContent = label; });
