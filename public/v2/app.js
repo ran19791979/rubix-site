@@ -75,8 +75,10 @@ class Component extends DCLogic {
     } catch (e) { document.documentElement.classList.remove('rv-on'); }
   }
   vidsData() {
-    return [{"src": "../media/desk.mp4?v=ffdfe6cd", "poster": "../media/desk-start.jpg?v=6a97595b", "title": "מערכת לניהול תוכן ולקוחות"}, {"src": "../media/automation.mp4?v=a53a2e85", "poster": "../media/automation-start.jpg?v=ee53b78a", "title": "אוטומציה שממיינת פניות לפי דחיפות"}, {"src": "../media/agent.mp4?v=21c126ed", "poster": "../media/agent-start.jpg?v=cb814b0a", "title": "סוכן AI שבודק ומתקן תוכן"}, {"src": "../media/website.mp4?v=689fb4b9", "poster": "../media/website-start.jpg?v=b6f6a44a", "title": "אתר עם אוטומציה מובנית"}];
+    return [{"src": "../media/automation.mp4?v=a53a2e85", "phone": "../media/automation-phone.mp4?v=9a2e4f17", "poster": "../media/automation-start.jpg?v=ee53b78a", "title": "אוטומציה שממיינת פניות לפי דחיפות"}, {"src": "../media/desk.mp4?v=ffdfe6cd", "phone": "../media/desk-phone.mp4?v=6656441f", "poster": "../media/desk-start.jpg?v=6a97595b", "title": "מערכת לניהול תוכן ולקוחות"}, {"src": "../media/agent.mp4?v=21c126ed", "phone": "../media/agent-phone.mp4?v=e7819433", "poster": "../media/agent-start.jpg?v=cb814b0a", "title": "סוכן AI שבודק ומתקן תוכן"}, {"src": "../media/website.mp4?v=689fb4b9", "phone": "../media/website-phone.mp4?v=2b950d1f", "poster": "../media/website-start.jpg?v=b6f6a44a", "title": "אתר עם אוטומציה מובנית"}];
   }
+  // phones get a light 720x1280 file, so the video keeps playing on a weak connection
+  vidSrc(d) { return window.matchMedia('(max-width:700px),(max-height:500px)').matches ? d.phone : d.src; }
   buildViewer() {
     if (this.vv) return this.vv;
     const root = document.querySelector('[style*="--accent"]');
@@ -103,7 +105,7 @@ class Component extends DCLogic {
       spin.hidden = true; snd.textContent = 'לא נטען, נסו שוב'; snd.hidden = false;
     });
     snd.addEventListener('click', () => {
-      if (v.error) { v.src = this.vidsData()[this.vvIdx].src; }
+      if (v.error) { v.src = this.vidSrc(this.vidsData()[this.vvIdx]); }
       v.muted = false; v.volume = 1; snd.hidden = true;
       vv.querySelector('.vv-x').focus({ preventScroll: true });
       const p = v.play(); if (p && p.catch) p.catch(() => {});
@@ -129,7 +131,7 @@ class Component extends DCLogic {
     vv.setAttribute('aria-label', d.title);
     this.vvSound.hidden = true; this.vvSound.textContent = '🔊 הפעלת סאונד'; this.vvSpin.hidden = false;
     v.poster = d.poster;
-    v.src = d.src;
+    v.src = this.vidSrc(d);
     v.muted = false; v.volume = 1;
     vv.hidden = false;
     document.documentElement.style.overflow = 'hidden';
