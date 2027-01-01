@@ -253,6 +253,8 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 .wk-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
 .wk-hint{display:none;font-size:15px;font-weight:700;color:#A9ADBA}
 .wk-pos{display:none;text-align:center;font-size:14px;font-weight:700;color:#A9ADBA;margin-top:-20px}
+/* the stories follow the tools closely: half of the usual space between areas */
+#services{padding-bottom:0 !important}
 .sv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 /* services: flip cards. Both faces stay in the page, so search engines and screen readers get the full text;
    the face that is turned away is hidden with visibility (out of the tab order) after the turn */
@@ -274,6 +276,18 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 .vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){.sv-in{transition:none;transform:none !important}.sv-back{transform:none}.sv-face{transition:opacity .2s ease,visibility 0s}.sv-card[data-flipped="true"] .sv-front,.sv-card:not([data-flipped="true"]) .sv-back{opacity:0;transition:opacity .2s ease,visibility 0s linear .2s}}
 .calm .sv-in{transition:none;transform:none !important}.calm .sv-back{transform:none}.calm .sv-card[data-flipped="true"] .sv-front,.calm .sv-card:not([data-flipped="true"]) .sv-back{opacity:0}
+/* the opening starts with a person: photo, name, and open for new projects */
+.hero-me{display:flex;align-items:center;gap:16px}
+.hero-me img{width:68px;height:68px;flex:none;box-sizing:border-box;border-radius:50%;object-fit:cover;padding:3px;background:rgba(255,255,255,0.18)}
+.hero-hi{margin:0;font-size:26px;font-weight:800;line-height:1.2;color:#FFFFFF}
+.hero-key{display:block;margin-bottom:10px;font-size:1.3em;font-weight:800;line-height:1.35;color:#FFFFFF;text-wrap:balance}
+.hero-open{margin:4px 0 0;display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;line-height:1.35;color:#C4C8D2}
+.hero-open .live{width:8px;height:8px;flex:none;border-radius:50%;background:#D2D5DE}
+@media (max-width:600px){
+  .hero-me{gap:14px}
+  .hero-me img{width:62px;height:62px}
+  .hero-hi{font-size:23px}
+}
 /* what I build: four small tiles with an icon each (no commas). Phones first: two by two, full width */
 .hero-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,max-content);gap:10px}
 .hero-tiles a{display:flex;align-items:center;gap:10px;height:100%;min-height:48px;padding:12px 18px 12px 20px;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);font-size:19px;font-weight:700;line-height:1.2;color:#FFFFFF;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s ease,background .15s ease}
@@ -281,13 +295,9 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 @media (hover:hover) and (pointer:fine){.hero-tiles a:hover{border-color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.09)}}
 /* the card a tile led to is marked, so it is clear where you landed */
 .sv-card:target .sv-face{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
-.hi{display:flex;align-items:center;gap:14px}
-.hi img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
-.hi p{font-size:clamp(21px,2vw,26px);font-weight:700;line-height:1.2;color:#FFFFFF}
 .hero-tiles svg{width:22px;height:22px;flex:none;color:#D2D5DE}
 @media (max-width:820px){
   .hero-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .hi img{width:56px;height:56px}
   .hero-tiles a{padding:12px 14px;font-size:17px;gap:9px;border-radius:14px;white-space:normal}
   .hero-tiles svg{width:20px;height:20px}
 }
@@ -446,16 +456,19 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 <main id="main">
 <!-- HERO -->
 <div id="top" style="position:relative;border-bottom:1px solid rgba(255,255,255,0.08)">
-  <div class="hero stack" style="position:relative;max-width:1280px;margin:0 auto;padding:120px 32px 110px;display:flex;gap:64px;align-items:center;flex-wrap:wrap">
+  <div class="hero stack" style="position:relative;max-width:1280px;margin:0 auto;padding:76px 32px 96px;display:flex;gap:64px;align-items:center;flex-wrap:wrap">
 
     <div style="flex:1 1 540px;min-width:0;max-width:900px;display:flex;flex-direction:column;gap:28px">
-      <div class="hi rise" style="--d:0ms">
-        <img src="media/rubi-face.webp" alt="" width="64" height="64" decoding="async">
-        <p>היי אני רובי</p>
+      <div class="hero-me rise" style="--d:0ms">
+        <img src="media/rubi.webp" alt="" width="68" height="68" decoding="async">
+        <div>
+          <p class="hero-hi">היי, אני רובי</p>
+          <p class="hero-open"><span class="live"></span>פתוח לפרויקטים חדשים</p>
+        </div>
       </div>
       <h1 class="rise" style="--d:70ms;font-size:clamp(44px,6.6vw,92px);font-weight:800;line-height:1.04;letter-spacing:-0.025em;color:#FFFFFF">העסק שלכם עובד<br><span style="color:var(--accent)">גם כשאתם לא</span></h1>
-      <ul class="hero-tiles rise" style="--d:105ms"><li><a href="#sv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7"></path><path d="M20 4v4.7h-4.7"></path><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3"></path><path d="M4 20v-4.7h4.7"></path></svg>אוטומציות</a></li><li><a href="#sv0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>מערכות ניהול</a></li><li><a href="#sv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"></path><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>פתרונות AI</a></li><li><a href="#sv3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"></rect><path d="M2.5 8h15"></path><rect x="15" y="10" width="6.5" height="10" rx="1.6"></rect></svg>אתרים</a></li></ul>
-      <p class="rise" style="--d:210ms;font-size:clamp(19px,1.6vw,22px);line-height:1.7;color:#C4C8D2;max-width:600px">העבודה שחוזרת על עצמה כל יום בעסק שלכם יכולה לרוץ לבד. אני מתאים לעסקים קטנים את הכלים שעושים אותה ומלווה אתכם עד שהם נכנסים לשגרה.</p>
+      <ul class="hero-tiles rise" style="--d:105ms"><li><a href="#sv0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7"></path><path d="M20 4v4.7h-4.7"></path><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3"></path><path d="M4 20v-4.7h4.7"></path></svg>אוטומציות</a></li><li><a href="#sv1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>מערכות ניהול</a></li><li><a href="#sv0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"></path><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>פתרונות AI</a></li><li><a href="#sv3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2"></rect><path d="M2.5 8h15"></path><rect x="15" y="10" width="6.5" height="10" rx="1.6"></rect></svg>אתרים</a></li></ul>
+      <p class="rise" style="--d:210ms;font-size:clamp(19px,1.6vw,22px);line-height:1.7;color:#C4C8D2;max-width:600px"><strong class="hero-key">העבודה שחוזרת על עצמה כל יום בעסק שלכם יכולה לרוץ לבד.</strong> אני מתאים לעסקים קטנים את הכלים שעושים אותה ומלווה אתכם עד שהם נכנסים לשגרה.</p>
       <div class="rise" style="--d:280ms;display:flex;gap:14px;flex-wrap:wrap;padding-top:4px">
         <a class="cta" href="#contact" style="padding:18px 34px;border-radius:999px;font-weight:800;font-size:19px">לשיחת היכרות חינם</a>
       </div>
@@ -500,23 +513,23 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
     <div class="wk-hint rv" aria-hidden="true">החליקו לעוד עבודות ←</div>
     <div class="wk-rail rv" style="--i:1">
 
-      <!-- Work 1: content desk (video) -->
+      <!-- Work 1: automation (video) -->
       <div class="card" style="border-radius:32px;background:var(--glass);border:1px solid var(--glass-edge);overflow:hidden;display:flex;flex-direction:column">
-        <button type="button" class="vbtn vprev" onClick="{{openV0}}" aria-label="צפו בסרטון: מערכת לניהול תוכן ולקוחות"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/desk-still.jpg"><img src="media/desk-preview.webp" alt="" loading="lazy" decoding="async" class="vimg"></picture><span class="vshade"></span><span class="vplay"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 7 5.5z"></path></svg>צפו בסרטון</span></button>
-        <div class="pad" style="padding:30px 32px 32px;display:flex;flex-direction:column;gap:12px">
-          <span style="font-size:15px;color:#A9ADBA;font-weight:800">דשבורד + סוכני AI</span>
-          <h3 style="font-size:24px;font-weight:800;color:#FFFFFF">מערכת לניהול תוכן ולקוחות</h3>
-          <p class="wk-p" style="font-size:18px;line-height:1.6;color:#C4C8D2">דשבורד שמרכז את כל הלקוחות ותוכנית התוכן, עם סוכני AI שכותבים כל פוסט בסגנון של הלקוח. נשאר רק לאשר.</p>
-        </div>
-      </div>
-
-      <!-- Work 2: automation (video) -->
-      <div class="card" style="border-radius:32px;background:var(--glass);border:1px solid var(--glass-edge);overflow:hidden;display:flex;flex-direction:column">
-        <button type="button" class="vbtn vprev" onClick="{{openV1}}" aria-label="צפו בסרטון: אוטומציה שממיינת פניות לפי דחיפות"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/automation-still.jpg"><img src="media/automation-preview.webp" alt="" loading="lazy" decoding="async" class="vimg"></picture><span class="vshade"></span><span class="vplay"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 7 5.5z"></path></svg>צפו בסרטון</span></button>
+        <button type="button" class="vbtn vprev" onClick="{{openV0}}" aria-label="צפו בסרטון: אוטומציה שממיינת פניות לפי דחיפות"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/automation-still.jpg"><img src="media/automation-preview.webp" alt="" loading="lazy" decoding="async" class="vimg"></picture><span class="vshade"></span><span class="vplay"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 7 5.5z"></path></svg>צפו בסרטון</span></button>
         <div class="pad" style="padding:30px 32px 32px;display:flex;flex-direction:column;gap:12px">
           <span style="font-size:15px;color:#A9ADBA;font-weight:800">אוטומציה · Make · הדגמה</span>
           <h3 style="font-size:24px;font-weight:800;color:#FFFFFF">אוטומציה שממיינת פניות לפי דחיפות</h3>
           <p class="wk-p" style="font-size:18px;line-height:1.6;color:#C4C8D2">כל פנייה מקבלת סיכום קצר וציון דחיפות. כל בוקר מגיע מייל עם 5 הפניות הכי דחופות.</p>
+        </div>
+      </div>
+
+      <!-- Work 2: content desk (video) -->
+      <div class="card" style="border-radius:32px;background:var(--glass);border:1px solid var(--glass-edge);overflow:hidden;display:flex;flex-direction:column">
+        <button type="button" class="vbtn vprev" onClick="{{openV1}}" aria-label="צפו בסרטון: מערכת לניהול תוכן ולקוחות"><picture><source media="(prefers-reduced-motion: reduce)" srcset="media/desk-still.jpg"><img src="media/desk-preview.webp" alt="" loading="lazy" decoding="async" class="vimg"></picture><span class="vshade"></span><span class="vplay"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 7 5.5z"></path></svg>צפו בסרטון</span></button>
+        <div class="pad" style="padding:30px 32px 32px;display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:15px;color:#A9ADBA;font-weight:800">דשבורד + סוכני AI</span>
+          <h3 style="font-size:24px;font-weight:800;color:#FFFFFF">מערכת לניהול תוכן ולקוחות</h3>
+          <p class="wk-p" style="font-size:18px;line-height:1.6;color:#C4C8D2">דשבורד שמרכז את כל הלקוחות ותוכנית התוכן, עם סוכני AI שכותבים כל פוסט בסגנון של הלקוח. נשאר רק לאשר.</p>
         </div>
       </div>
 
@@ -545,7 +558,7 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
 </div>
 </sc-if>
 
-<!-- TESTIMONIALS: approved by Miki and Hadas (27.11.2026); prop showTestimonials -->
+<!-- TESTIMONIALS: approved by Miki (27.11.2026) and Hadas (new text, 31.12.2026); prop showTestimonials -->
 <sc-if value="{{showTestimonials}}" hint-placeholder-val="{{false}}">
 <div id="trust" class="sec" style="max-width:1280px;margin:0 auto;padding:110px 32px 0;display:flex;flex-direction:column;gap:36px">
   <div class="rv" style="display:flex;flex-direction:column;gap:14px;max-width:760px">
@@ -560,7 +573,7 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
     </figure>
     <figure class="card tm rv">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style="color:#7C8190"><path fill="currentColor" d="M10 7H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a2 2 0 0 1-2 2H5v2h1a4 4 0 0 0 4-4V7zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a2 2 0 0 1-2 2h-1v2h1a4 4 0 0 0 4-4V7z"/></svg><span style="font-size:14px;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.06);color:#D2D5DE">דשבורד + סוכני AI</span></div>
-      <blockquote>רובי בנה לי דשבורד שמרכז את כל הלקוחות ותוכנית התוכן במקום אחד, עם סוכני AI שכותבים טיוטות בסגנון של כל לקוח ובודקים אותן לפני שהן מגיעות אליי. מה שלקח לי שעות כל שבוע, היום לוקח דקות.</blockquote>
+      <blockquote>העבודה עם רובי הייתה ממש נוחה. הוא היה זמין לאורך כל הדרך, והשאלות המנחות ששאל עזרו לי להבין טוב יותר מה הצרכים שלי. זו הייתה עבודה משותפת אמיתית.</blockquote>
       <figcaption><b>הדס קרני</b><span>שיווק דיגיטלי</span></figcaption>
     </figure>
   </div>
@@ -577,30 +590,30 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
     <div id="sv0" class="sv-card rv" data-flipped="{{sv0.flipped}}" onClick="{{sv0.toggle}}">
       <div class="sv-in">
         <div class="sv-face sv-front">
-          <svg class="sv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>
-          <h3>דשבורדים לניהול</h3>
-          <p>רואים את כל העסק במסך אחד</p>
-          <button type="button" class="sv-btn" aria-expanded="{{sv0.flipped}}" aria-controls="sv0-more">למידע נוסף<span class="vh"> על דשבורדים לניהול</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <svg class="sv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7"></path><path d="M20 4v4.7h-4.7"></path><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3"></path><path d="M4 20v-4.7h4.7"></path></svg>
+          <h3>אוטומציות וסוכני AI</h3>
+          <p>העבודה החוזרת מתרחשת לבד ללא שום תיווך</p>
+          <button type="button" class="sv-btn" aria-expanded="{{sv0.flipped}}" aria-controls="sv0-more">למידע נוסף<span class="vh"> על אוטומציות וסוכני AI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
         </div>
         <div class="sv-face sv-back" id="sv0-more">
-          <h3>דשבורדים לניהול</h3>
-          <p>בניית סביבת עבודה שמרכזת את כל המידע החשוב לניהול העסק: לקוחות, פניות, משימות וסטטוס תהליכים. במקום לעבור בין גיליונות, הודעות ומערכות שונות, אפשר לקבל תמונת מצב מרוכזת, להבין מה דורש טיפול ולעקוב אחר התקדמות העבודה והעמידה ביעדים.</p>
-          <button type="button" class="sv-btn">חזרה<span class="vh"> לכרטיס דשבורדים לניהול</span></button>
+          <h3>אוטומציות וסוכני AI</h3>
+          <p>בניית תהליכים שחוסכים עבודה ידנית ומשימות שחוזרות על עצמן: מיון פניות של לקוחות, שליחת תזכורות, הכנת הצעות מחיר, מענה לשאלות נפוצות ועוד. הפתרונות מותאמים לתהליכי העבודה של העסק ויכולים לחבר בין הכלים והמערכות שכבר נמצאים בשימוש.</p>
+          <button type="button" class="sv-btn">חזרה<span class="vh"> לכרטיס אוטומציות וסוכני AI</span></button>
         </div>
       </div>
     </div>
     <div id="sv1" class="sv-card rv" data-flipped="{{sv1.flipped}}" onClick="{{sv1.toggle}}">
       <div class="sv-in">
         <div class="sv-face sv-front">
-          <svg class="sv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7"></path><path d="M20 4v4.7h-4.7"></path><path d="M20 12a8 8 0 01-13.7 5.6L4 15.3"></path><path d="M4 20v-4.7h4.7"></path></svg>
-          <h3>אוטומציות וסוכני AI</h3>
-          <p>העבודה החוזרת מתרחשת לבד ללא שום תיווך</p>
-          <button type="button" class="sv-btn" aria-expanded="{{sv1.flipped}}" aria-controls="sv1-more">למידע נוסף<span class="vh"> על אוטומציות וסוכני AI</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <svg class="sv-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 16v-4M12 16V8M16 16v-6"></path></svg>
+          <h3>דשבורדים לניהול</h3>
+          <p>רואים את כל העסק במסך אחד</p>
+          <button type="button" class="sv-btn" aria-expanded="{{sv1.flipped}}" aria-controls="sv1-more">למידע נוסף<span class="vh"> על דשבורדים לניהול</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
         </div>
         <div class="sv-face sv-back" id="sv1-more">
-          <h3>אוטומציות וסוכני AI</h3>
-          <p>בניית תהליכים שחוסכים עבודה ידנית ומשימות שחוזרות על עצמן: מיון פניות של לקוחות, שליחת תזכורות, הכנת הצעות מחיר, מענה לשאלות נפוצות ועוד. הפתרונות מותאמים לתהליכי העבודה של העסק ויכולים לחבר בין הכלים והמערכות שכבר נמצאים בשימוש.</p>
-          <button type="button" class="sv-btn">חזרה<span class="vh"> לכרטיס אוטומציות וסוכני AI</span></button>
+          <h3>דשבורדים לניהול</h3>
+          <p>בניית סביבת עבודה שמרכזת את כל המידע החשוב לניהול העסק: לקוחות, פניות, משימות וסטטוס תהליכים. במקום לעבור בין גיליונות, הודעות ומערכות שונות, אפשר לקבל תמונת מצב מרוכזת, להבין מה דורש טיפול ולעקוב אחר התקדמות העבודה והעמידה ביעדים.</p>
+          <button type="button" class="sv-btn">חזרה<span class="vh"> לכרטיס דשבורדים לניהול</span></button>
         </div>
       </div>
     </div>
@@ -635,34 +648,17 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
       </div>
     </div>
   </div>
-  <a class="ghost-strong rv" href="#contact" style="align-self:flex-start;padding:16px 28px;border-radius:999px;font-weight:800;font-size:18px">בואו נמצא את הפתרון שמתאים לעסק שלכם</a>
-</div>
-
-<!-- WHY RUBIX -->
-<div id="why" style="border-top:1px solid rgba(255,255,255,0.08)">
-<div class="sec" style="max-width:1180px;margin:0 auto;padding:110px 32px;display:flex;flex-direction:column;gap:36px">
-  <div class="rv" style="display:flex;flex-direction:column;gap:14px;max-width:760px">
-    <h2 style="font-size:clamp(32px,4.2vw,56px);font-weight:800;line-height:1.08;color:#FFFFFF">למה דווקא רוביקס?</h2>
-  </div>
-  <ul class="why">
-    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="2.5"></circle><circle cx="19" cy="17" r="2.5"></circle><circle cx="12" cy="6" r="2.5"></circle><path d="M6.4 14.9l4.2-6.7M13.4 8.2l4.2 6.7M7.5 17h9"></path></svg><div><h3>פתרון מקצה לקצה</h3><p>במקום לבנות אתר, מערכת ניהול ואוטומציות בנפרד, אני מחבר ביניהם ויוצר סביבת עבודה שבה הכלים השונים עובדים יחד.</p></div></li>
-    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="1"></circle></svg><div><h3>התאמה לעסק שלכם</h3><p>כל עסק עובד אחרת. לפני שאני ניגש לבנות פתרון, אני לומד איך העסק שלכם עובד, איפה מתבזבז הזמן ומה אפשר לשפר.</p></div></li>
-    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"></path></svg><div><h3>עובדים עם מה שכבר יש</h3><p>לא חייבים להחליף את המערכות שאתם מכירים. במקרים רבים אפשר לחבר ביניהן, לשפר את השימוש בהן ולהפוך את העבודה איתן ליעילה יותר.</p></div></li>
-    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><div><h3>טכנולוגיה בגובה העיניים</h3><p>אני בונה פתרונות שתוכלו להבין ולהפעיל בעצמכם, גם בלי רקע טכנולוגי.</p></div></li>
-    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15a2 2 0 01-2 2H8l-4 3.5V6a2 2 0 012-2h12a2 2 0 012 2z"></path><path d="M8 9h8M8 12.5h5"></path></svg><div><h3>מדברים ישירות עם מי שעושה את העבודה</h3><p>לאורך כל הפרויקט אתם עובדים ישירות איתי. אני מכיר את העסק, בונה את הפתרון וממשיך ללוות אתכם גם אחרי המסירה.</p></div></li>
-  </ul>
-</div>
 </div>
 
 <!-- STORIES -->
 <div id="stories" class="sec" style="max-width:1280px;margin:0 auto;padding:110px 32px;display:flex;flex-direction:column;gap:30px">
   <div class="rv" style="display:flex;flex-direction:column;gap:14px;max-width:780px">
-    <h2 style="font-size:clamp(32px,4.2vw,56px);font-weight:800;line-height:1.08;color:#FFFFFF">בחרו מה מוכר לכם</h2>
-    <p class="h-sub">מה גוזל לכם זמן?</p>
+    <h2 style="font-size:clamp(32px,4.2vw,56px);font-weight:800;line-height:1.08;color:#FFFFFF">איזה כאב ראש מוכר לכם?</h2>
+    <p class="h-sub">בחרו אחד ותראו איך פותרים אותו</p>
   </div>
   <div class="tabs-row rv" style="--i:1;display:flex;gap:12px;flex-wrap:wrap">
     <button type="button" class="tab press" onClick="{{tab0.pick}}" style="min-height:48px;padding:13px 22px;border-radius:999px;border:1.5px solid {{tab0.border}};background:{{tab0.bg}};color:{{tab0.fg}};font-family:var(--display);font-size:17px;font-weight:800;cursor:pointer">עונה לאותן שאלות שוב ושוב</button>
-    <button type="button" class="tab press" onClick="{{tab1.pick}}" style="min-height:48px;padding:13px 22px;border-radius:999px;border:1.5px solid {{tab1.border}};background:{{tab1.bg}};color:{{tab1.fg}};font-family:var(--display);font-size:17px;font-weight:800;cursor:pointer">מעתיק נתונים ממקום למקום</button>
+    <button type="button" class="tab press" onClick="{{tab1.pick}}" style="min-height:48px;padding:13px 22px;border-radius:999px;border:1.5px solid {{tab1.border}};background:{{tab1.bg}};color:{{tab1.fg}};font-family:var(--display);font-size:17px;font-weight:800;cursor:pointer">מעתיק.ה נתונים ממקום למקום</button>
     <button type="button" class="tab press" onClick="{{tab2.pick}}" style="min-height:48px;padding:13px 22px;border-radius:999px;border:1.5px solid {{tab2.border}};background:{{tab2.bg}};color:{{tab2.fg}};font-family:var(--display);font-size:17px;font-weight:800;cursor:pointer">לא ברור לי מה קורה בעסק</button>
     <button type="button" class="tab press" onClick="{{tab3.pick}}" style="min-height:48px;padding:13px 22px;border-radius:999px;border:1.5px solid {{tab3.border}};background:{{tab3.bg}};color:{{tab3.fg}};font-family:var(--display);font-size:17px;font-weight:800;cursor:pointer">גם בבית אין לי רגע</button>
     <button type="button" class="tab press" onClick="{{tab4.pick}}" style="min-height:48px;padding:13px 22px;border-radius:999px;border:1.5px solid {{tab4.border}};background:{{tab4.bg}};color:{{tab4.fg}};font-family:var(--display);font-size:17px;font-weight:800;cursor:pointer">הלקוחות לא מוצאים אותי ברשת</button>
@@ -850,6 +846,22 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
   <p class="rv" style="font-size:15px;color:#8E93A1">הסיפורים הם דוגמאות להמחשה, לא לקוחות אמיתיים.</p>
 </div>
 
+<!-- WHY RUBIX -->
+<div id="why" style="border-top:1px solid rgba(255,255,255,0.08)">
+<div class="sec" style="max-width:1180px;margin:0 auto;padding:110px 32px;display:flex;flex-direction:column;gap:36px">
+  <div class="rv" style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+    <h2 style="font-size:clamp(32px,4.2vw,56px);font-weight:800;line-height:1.08;color:#FFFFFF">למה דווקא Rubix?</h2>
+  </div>
+  <ul class="why">
+    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="2.5"></circle><circle cx="19" cy="17" r="2.5"></circle><circle cx="12" cy="6" r="2.5"></circle><path d="M6.4 14.9l4.2-6.7M13.4 8.2l4.2 6.7M7.5 17h9"></path></svg><div><h3>פתרון מקצה לקצה</h3><p>במקום לבנות אתר, מערכת ניהול ואוטומציות בנפרד, אני מחבר ביניהם ויוצר סביבת עבודה שבה הכלים השונים עובדים יחד.</p></div></li>
+    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="1"></circle></svg><div><h3>התאמה לעסק שלכם</h3><p>כל עסק עובד אחרת. לפני שאני ניגש לבנות פתרון, אני לומד איך העסק שלכם עובד, איפה מתבזבז הזמן ומה אפשר לשפר.</p></div></li>
+    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"></path></svg><div><h3>עובדים עם מה שכבר יש</h3><p>לא חייבים להחליף את המערכות שאתם מכירים. במקרים רבים אפשר לחבר ביניהן, לשפר את השימוש בהן ולהפוך את העבודה איתן ליעילה יותר.</p></div></li>
+    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><div><h3>טכנולוגיה בגובה העיניים</h3><p>אני בונה פתרונות שתוכלו להבין ולהפעיל בעצמכם, גם בלי רקע טכנולוגי.</p></div></li>
+    <li class="why-i rv"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15a2 2 0 01-2 2H8l-4 3.5V6a2 2 0 012-2h12a2 2 0 012 2z"></path><path d="M8 9h8M8 12.5h5"></path></svg><div><h3>מדברים ישירות עם מי שעושה את העבודה</h3><p>לאורך כל הפרויקט אתם עובדים ישירות איתי. אני מכיר את העסק, בונה את הפתרון וממשיך ללוות אתכם גם אחרי המסירה.</p></div></li>
+  </ul>
+</div>
+</div>
+
 <!-- HOW WE WORK -->
 <div id="process" style="background:var(--bg2);border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08)">
 <div id="about" class="sec" style="max-width:1080px;margin:0 auto;padding:110px 32px;display:flex;flex-direction:column;gap:32px">
@@ -929,7 +941,7 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
     <div style="display:flex;flex-direction:column">
       <div class="rv" style="border-bottom:1px solid rgba(255,255,255,0.1)">
         <button type="button" class="faq-q" onClick="{{faq0.toggle}}" style="width:100%;background:none;border:none;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;text-align:right;font-family:var(--display);font-size:clamp(20px,2.2vw,24px);font-weight:800;color:#FFFFFF">
-          <span>אני לא טכנולוגי. זה יתאים לי?</span>
+          <span>אני לא טכנולוגי.ת, זה יתאים לי?</span>
           <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:400;flex-shrink:0">{{faq0.sign}}</span>
         </button>
         <sc-if value="{{faq0.open}}" hint-placeholder-val="{{true}}">
@@ -1041,7 +1053,7 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
       <p class="ft-h">ניווט מהיר</p>
       <a href="#work">עבודות</a>
       <a href="#services">שירותים</a>
-      <a href="#why">למה רוביקס</a>
+      <a href="#why">למה Rubix</a>
       <a href="#process">איך עובדים</a>
       <a href="#faq">שאלות</a>
       <a href="#contact">יצירת קשר</a>
@@ -1140,8 +1152,10 @@ class Component extends DCLogic {
     } catch (e) { document.documentElement.classList.remove('rv-on'); }
   }
   vidsData() {
-    return [{"src": "media/desk.mp4#t=0.5", "poster": "media/desk-start.jpg", "title": "מערכת לניהול תוכן ולקוחות"}, {"src": "media/automation.mp4#t=0.5", "poster": "media/automation-start.jpg", "title": "אוטומציה שממיינת פניות לפי דחיפות"}, {"src": "media/agent.mp4#t=0.5", "poster": "media/agent-start.jpg", "title": "סוכן AI שבודק ומתקן תוכן"}, {"src": "media/website.mp4#t=0.5", "poster": "media/website-start.jpg", "title": "אתר עם אוטומציה מובנית"}];
+    return [{"src": "media/automation.mp4", "phone": "media/automation-phone.mp4", "poster": "media/automation-start.jpg", "title": "אוטומציה שממיינת פניות לפי דחיפות"}, {"src": "media/desk.mp4", "phone": "media/desk-phone.mp4", "poster": "media/desk-start.jpg", "title": "מערכת לניהול תוכן ולקוחות"}, {"src": "media/agent.mp4", "phone": "media/agent-phone.mp4", "poster": "media/agent-start.jpg", "title": "סוכן AI שבודק ומתקן תוכן"}, {"src": "media/website.mp4", "phone": "media/website-phone.mp4", "poster": "media/website-start.jpg", "title": "אתר עם אוטומציה מובנית"}];
   }
+  // phones get a light 720x1280 file, so the video keeps playing on a weak connection
+  vidSrc(d) { return window.matchMedia('(max-width:700px),(max-height:500px)').matches ? d.phone : d.src; }
   buildViewer() {
     if (this.vv) return this.vv;
     const root = document.querySelector('[style*="--accent"]');
@@ -1152,15 +1166,15 @@ class Component extends DCLogic {
     if (cs) { vv.style.setProperty('--accent', cs.getPropertyValue('--accent').trim() || '#C8F45A'); vv.style.setProperty('--bg', cs.getPropertyValue('--bg').trim() || '#07080C'); }
     vv.innerHTML = '<button type="button" class="vv-x" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>'
       + '<div class="vv-box"><div class="vv-title"></div><div class="vv-frame"><video class="vv-video" playsinline webkit-playsinline controls preload="none"></video><div class="vv-spin"></div><button type="button" class="vv-sound" hidden>🔊 הפעלת סאונד</button></div>'
-      + '<div class="vv-ctas"><a class="cta vv-wa" target="_blank" rel="noopener">דברו איתי בוואטסאפ</a><a class="ghost-strong vv-cta" href="#contact">או השאירו פרטים</a></div></div>';
+      + '<div class="vv-ctas"><a class="cta vv-wa">דברו איתי בוואטסאפ</a><a class="ghost-strong vv-cta" href="#contact">או השאירו פרטים</a></div></div>';
     document.body.appendChild(vv);
     const v = vv.querySelector('video');
     const spin = vv.querySelector('.vv-spin');
     const snd = vv.querySelector('.vv-sound');
-    const fab = document.querySelector('a.fab'); const waA = vv.querySelector('.vv-wa');
-    if (fab && fab.href) waA.href = fab.href; else waA.href = '#contact';
+    const waA = vv.querySelector('.vv-wa');
+    const fab = document.querySelector('a.fab');
+    waA.href = document.getElementById('wa') || !fab ? '#wa' : fab.getAttribute('href');
     waA.addEventListener('click', () => this.closeVideo());
-    v.addEventListener('loadedmetadata', () => { if (v.currentTime < 0.5) { try { v.currentTime = 0.5; } catch (e) {} } });
     v.addEventListener('playing', () => { spin.hidden = true; });
     v.addEventListener('waiting', () => { spin.hidden = false; });
     v.addEventListener('pause', () => { spin.hidden = true; });
@@ -1169,7 +1183,7 @@ class Component extends DCLogic {
       spin.hidden = true; snd.textContent = 'לא נטען, נסו שוב'; snd.hidden = false;
     });
     snd.addEventListener('click', () => {
-      if (v.error) { v.src = this.vidsData()[this.vvIdx].src; }
+      if (v.error) { v.src = this.vidSrc(this.vidsData()[this.vvIdx]); }
       v.muted = false; v.volume = 1; snd.hidden = true;
       vv.querySelector('.vv-x').focus({ preventScroll: true });
       const p = v.play(); if (p && p.catch) p.catch(() => {});
@@ -1195,7 +1209,7 @@ class Component extends DCLogic {
     vv.setAttribute('aria-label', d.title);
     this.vvSound.hidden = true; this.vvSound.textContent = '🔊 הפעלת סאונד'; this.vvSpin.hidden = false;
     v.poster = d.poster;
-    v.src = d.src;
+    v.src = this.vidSrc(d);
     v.muted = false; v.volume = 1;
     vv.hidden = false;
     document.documentElement.style.overflow = 'hidden';
@@ -1456,7 +1470,8 @@ class Component extends DCLogic {
       word,
       phoneDisplay, email,
       telHref: 'tel:+' + intl,
-      waHref: 'https://wa.me/' + intl,
+      // the greeting card (tools/build.py); a phone that kept an older page without the card still gets WhatsApp
+      waHref: document.getElementById('wa') ? '#wa' : 'https://wa.me/' + intl,
       mailHref: 'mailto:' + email,
       showTools: on(p.showTools), showWork: on(p.showWork), showStories: on(p.showStories),
       showAnalyzer: on(p.showAnalyzer), showRoi: on(p.showRoi), showAbout: on(p.showAbout),

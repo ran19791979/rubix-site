@@ -75,8 +75,10 @@ class Component extends DCLogic {
     } catch (e) { document.documentElement.classList.remove('rv-on'); }
   }
   vidsData() {
-    return [{"src": "media/desk.mp4?v=545a95c9#t=0.5", "poster": "media/desk-start.jpg?v=3af9e69a", "title": "מערכת לניהול תוכן ולקוחות"}, {"src": "media/automation.mp4?v=1a67bd5e#t=0.5", "poster": "media/automation-start.jpg?v=d308e178", "title": "אוטומציה שממיינת פניות לפי דחיפות"}, {"src": "media/agent.mp4?v=688ddf9c#t=0.5", "poster": "media/agent-start.jpg?v=5b3927f8", "title": "סוכן AI שבודק ומתקן תוכן"}, {"src": "media/website.mp4?v=e01d7fb9#t=0.5", "poster": "media/website-start.jpg?v=d6e0f613", "title": "אתר עם אוטומציה מובנית"}];
+    return [{"src": "media/automation.mp4?v=a53a2e85", "phone": "media/automation-phone.mp4?v=9a2e4f17", "poster": "media/automation-start.jpg?v=ee53b78a", "title": "אוטומציה שממיינת פניות לפי דחיפות"}, {"src": "media/desk.mp4?v=ffdfe6cd", "phone": "media/desk-phone.mp4?v=6656441f", "poster": "media/desk-start.jpg?v=6a97595b", "title": "מערכת לניהול תוכן ולקוחות"}, {"src": "media/agent.mp4?v=21c126ed", "phone": "media/agent-phone.mp4?v=e7819433", "poster": "media/agent-start.jpg?v=cb814b0a", "title": "סוכן AI שבודק ומתקן תוכן"}, {"src": "media/website.mp4?v=689fb4b9", "phone": "media/website-phone.mp4?v=2b950d1f", "poster": "media/website-start.jpg?v=b6f6a44a", "title": "אתר עם אוטומציה מובנית"}];
   }
+  // phones get a light 720x1280 file, so the video keeps playing on a weak connection
+  vidSrc(d) { return window.matchMedia('(max-width:700px),(max-height:500px)').matches ? d.phone : d.src; }
   buildViewer() {
     if (this.vv) return this.vv;
     const root = document.querySelector('[style*="--accent"]');
@@ -87,15 +89,15 @@ class Component extends DCLogic {
     if (cs) { vv.style.setProperty('--accent', cs.getPropertyValue('--accent').trim() || '#C8F45A'); vv.style.setProperty('--bg', cs.getPropertyValue('--bg').trim() || '#07080C'); }
     vv.innerHTML = '<button type="button" class="vv-x" aria-label="סגירה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>'
       + '<div class="vv-box"><div class="vv-title"></div><div class="vv-frame"><video class="vv-video" playsinline webkit-playsinline controls preload="none"></video><div class="vv-spin"></div><button type="button" class="vv-sound" hidden>🔊 הפעלת סאונד</button></div>'
-      + '<div class="vv-ctas"><a class="cta vv-wa" target="_blank" rel="noopener">דברו איתי בוואטסאפ</a><a class="ghost-strong vv-cta" href="#contact">או השאירו פרטים</a></div></div>';
+      + '<div class="vv-ctas"><a class="cta vv-wa">דברו איתי בוואטסאפ</a><a class="ghost-strong vv-cta" href="#contact">או השאירו פרטים</a></div></div>';
     document.body.appendChild(vv);
     const v = vv.querySelector('video');
     const spin = vv.querySelector('.vv-spin');
     const snd = vv.querySelector('.vv-sound');
-    const fab = document.querySelector('a.fab'); const waA = vv.querySelector('.vv-wa');
-    if (fab && fab.href) waA.href = fab.href; else waA.href = '#contact';
+    const waA = vv.querySelector('.vv-wa');
+    const fab = document.querySelector('a.fab');
+    waA.href = document.getElementById('wa') || !fab ? '#wa' : fab.getAttribute('href');
     waA.addEventListener('click', () => this.closeVideo());
-    v.addEventListener('loadedmetadata', () => { if (v.currentTime < 0.5) { try { v.currentTime = 0.5; } catch (e) {} } });
     v.addEventListener('playing', () => { spin.hidden = true; });
     v.addEventListener('waiting', () => { spin.hidden = false; });
     v.addEventListener('pause', () => { spin.hidden = true; });
@@ -104,7 +106,7 @@ class Component extends DCLogic {
       spin.hidden = true; snd.textContent = 'לא נטען, נסו שוב'; snd.hidden = false;
     });
     snd.addEventListener('click', () => {
-      if (v.error) { v.src = this.vidsData()[this.vvIdx].src; }
+      if (v.error) { v.src = this.vidSrc(this.vidsData()[this.vvIdx]); }
       v.muted = false; v.volume = 1; snd.hidden = true;
       vv.querySelector('.vv-x').focus({ preventScroll: true });
       const p = v.play(); if (p && p.catch) p.catch(() => {});
@@ -130,7 +132,7 @@ class Component extends DCLogic {
     vv.setAttribute('aria-label', d.title);
     this.vvSound.hidden = true; this.vvSound.textContent = '🔊 הפעלת סאונד'; this.vvSpin.hidden = false;
     v.poster = d.poster;
-    v.src = d.src;
+    v.src = this.vidSrc(d);
     v.muted = false; v.volume = 1;
     vv.hidden = false;
     document.documentElement.style.overflow = 'hidden';
@@ -391,7 +393,8 @@ class Component extends DCLogic {
       word,
       phoneDisplay, email,
       telHref: 'tel:+' + intl,
-      waHref: 'https://wa.me/' + intl,
+      // the greeting card (tools/build.py); a phone that kept an older page without the card still gets WhatsApp
+      waHref: document.getElementById('wa') ? '#wa' : 'https://wa.me/' + intl,
       mailHref: 'mailto:' + email,
       showTools: on(p.showTools), showWork: on(p.showWork), showStories: on(p.showStories),
       showAnalyzer: on(p.showAnalyzer), showRoi: on(p.showRoi), showAbout: on(p.showAbout),
@@ -559,8 +562,8 @@ document.addEventListener('click', async (e) => {
     formStatus('ok', 'תודה! הפרטים הגיעו אליי ואחזור אליכם בהקדם.');
     return;
   }
-  const wa = document.querySelector('a.fab');
-  const base = wa ? wa.href.split('?')[0] : 'https://wa.me/972547714300';
+  const wa = document.querySelector('a.wg-go');
+  const base = wa ? wa.href : 'https://wa.me/972547714300';
   const text = ['היי רובי', 'שם: ' + name, 'טלפון: ' + phone, 'מה אני רוצה לבנות: ' + need].join('\n');
   formStatus('fail', 'השליחה לא הצליחה. הפרטים שלכם עדיין כאן ואפשר לשלוח אותם בוואטסאפ.', { href: base + '?text=' + encodeURIComponent(text), text: 'שליחת הפרטים בוואטסאפ' });
 });

@@ -185,12 +185,79 @@ document.addEventListener('click', async (e) => {
     formStatus('ok', 'תודה! הפרטים הגיעו אליי ואחזור אליכם בהקדם.');
     return;
   }
-  const wa = document.querySelector('a.fab');
-  const base = wa ? wa.href.split('?')[0] : 'https://wa.me/972547714300';
+  const wa = document.querySelector('a.wg-go');
+  const base = wa ? wa.href : 'https://wa.me/972547714300';
   const text = ['היי רובי', 'שם: ' + name, 'טלפון: ' + phone, 'מה אני רוצה לבנות: ' + need].join('\n');
   formStatus('fail', 'השליחה לא הצליחה. הפרטים שלכם עדיין כאן ואפשר לשלוח אותם בוואטסאפ.', { href: base + '?text=' + encodeURIComponent(text), text: 'שליחת הפרטים בוואטסאפ' });
 });
 '''
+
+# WhatsApp greeting: regular WhatsApp can't answer automatically, so the greeting is shown on the site.
+# Every WhatsApp button on the page links to this card (#wa), and only the card's own button links to
+# WhatsApp, so nothing can skip it. It opens with CSS alone (:target); the script only adds comfort
+# (focus, Escape, scroll lock). A link that ends with /#wa opens the site with the card already open.
+WA_URL = 'https://wa.me/972' + str(props.get('phone', '')).lstrip('0')
+wa_css = '''
+.wg{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:1000;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(4,5,8,0.78);font-family:Heebo,sans-serif;direction:rtl;text-align:right}
+.wg:target,.wg.wg-on{display:flex}
+.wg-card{box-sizing:border-box;width:100%;max-width:400px;max-height:100%;overflow:auto;padding:20px;border:1px solid rgba(255,255,255,0.16);border-radius:24px;background:#111319;color:#FFFFFF;box-shadow:0 30px 80px -20px rgba(0,0,0,0.9)}
+.wg-top{display:flex;align-items:center;margin-bottom:16px}
+.wg-pic{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;background:#1D212B}
+.wg-name{flex:1;min-width:0;margin:0 12px;font-size:18px;font-weight:800;line-height:1.3;color:#FFFFFF}
+.wg-x{flex:none;box-sizing:border-box;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.08);color:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.wg-msg{margin:0 0 18px;padding:16px 18px;border-radius:18px 4px 18px 18px;background:#1D212B;font-size:17px;line-height:1.6}
+.wg-msg p{margin:0 0 8px}.wg-msg p:last-child{margin:0}.wg-nb{white-space:nowrap}
+.wg-go{display:flex;align-items:center;justify-content:center;min-height:54px;box-sizing:border-box;padding:14px 22px;border-radius:999px;background:#25D366;color:#07080C;font-weight:800;font-size:18px;text-decoration:none}
+.wg-go:active,.wg-x:active{transform:scale(0.97)}
+.wg-x:focus-visible,.wg-go:focus-visible{outline:2px solid #C8F45A;outline-offset:3px}
+@media (max-width:600px){.wg{align-items:flex-end}}
+@media (prefers-reduced-motion:no-preference){.wg-card{animation:wgIn .32s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes wgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+'''
+wa_card = '''<div class="wg" id="wa" role="dialog" aria-modal="true" aria-labelledby="wg-name" aria-describedby="wg-msg"><div class="wg-card">
+<div class="wg-top"><img class="wg-pic" src="media/rubi.webp" alt="" width="52" height="52" loading="lazy"><h2 class="wg-name" id="wg-name">רובי | <bdi>Rubix Solutions</bdi></h2><a class="wg-x" href="#wa-closed" aria-label="סגירה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a></div>
+<div class="wg-msg" id="wg-msg"><p>היי, הגעתם לרובי <span class="wg-nb">מ-<bdi>Rubix Solutions</bdi></span> <span aria-hidden="true">👋</span></p><p>תודה שפניתם! אחזור אליכם בהקדם.</p><p>כתבו לי מתי נוח לכם לדבר, ונקבע שיחה.</p></div>
+<a class="wg-go" href="''' + WA_URL + '''">המשך לוואטסאפ</a>
+</div></div>
+<script>''' + r'''
+(function () {
+  var box = document.getElementById('wa'), go = box.querySelector('.wg-go'), x = box.querySelector('.wg-x');
+  var opener = null, off = [];
+  function isOpen() { return box.className.indexOf('wg-on') !== -1; }
+  function open(from) {
+    if (isOpen()) return;
+    opener = from || null;
+    box.className = 'wg wg-on';
+    document.documentElement.style.overflow = 'hidden';
+    off = Array.prototype.filter.call(document.body.children, function (n) { return n !== box && !n.inert; });
+    off.forEach(function (n) { n.inert = true; });
+    go.focus({ preventScroll: true });
+  }
+  function close() {
+    box.className = 'wg';
+    if (location.hash === '#wa') location.hash = '#wa-closed';
+    document.documentElement.style.overflow = '';
+    off.forEach(function (n) { n.inert = false; }); off = [];
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href$="#wa"]') : null;
+    if (a) { e.preventDefault(); open(a); }
+  });
+  x.addEventListener('click', function (e) { e.preventDefault(); close(); });
+  go.addEventListener('click', function () { setTimeout(close, 0); });
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === go ? x : go).focus(); }
+  });
+  function fromHash() { if (location.hash === '#wa') open(null); }
+  document.addEventListener('DOMContentLoaded', fromHash);
+  window.addEventListener('hashchange', fromHash);
+})();
+''' + '</script>'
 
 title = re.search(r'<title>(.*?)</title>', src).group(1)
 # link previews (WhatsApp, Facebook, LinkedIn). Change SITE when the real domain is connected.
@@ -230,8 +297,10 @@ html = f'''<!doctype html>
 <meta name="theme-color" content="#050A18">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 {helmet}
+<style>{wa_css}</style>
 </head>
 <body>
+{wa_card}
 <div id="dc-root"></div>
 <template id="dc-tpl">{tpl}</template>
 <script src="app.js" defer></script>
