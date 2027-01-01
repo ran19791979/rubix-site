@@ -309,9 +309,9 @@ class Component extends DCLogic {
     const words = String(p.heroWords ?? 'מערכות ניהול חכמות, אתרים שמביאים פניות, אוטומציות שחוסכות שעות, סוכני AI שעונים ללקוחות').split(',').map((w) => w.trim()).filter((w) => w.length > 0);
     const word = this.state.typed ?? '';
     const themes = {
-      'לילה': { bg: '#07080C', bg2: '#0A0B10', card: '#0E1017', card2: '#12141C', inset: '#0C0E14' },
-      'כחול עמוק': { bg: '#050A18', bg2: '#081028', card: '#0C1632', card2: '#111D3E', inset: '#0A1329' },
-      'גרפיט חם': { bg: '#0D0B09', bg2: '#12100D', card: '#191613', card2: '#201C18', inset: '#15120F' }
+      'לילה': { bg: '#07080C', bg2: '#0A0B10', band: '#171A24', card: '#0E1017', card2: '#12141C', inset: '#0C0E14' },
+      'כחול עמוק': { bg: '#050A18', bg2: '#081028', band: '#101E46', card: '#0C1632', card2: '#111D3E', inset: '#0A1329' },
+      'גרפיט חם': { bg: '#0D0B09', bg2: '#12100D', band: '#241E18', card: '#191613', card2: '#201C18', inset: '#15120F' }
     };
     const th = themes[p.theme ?? 'לילה'] || themes['לילה'];
     const fonts = {
