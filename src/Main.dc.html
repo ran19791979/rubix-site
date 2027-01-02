@@ -980,15 +980,6 @@ a.cta:active,a.ghost:active,a.ghost-strong:active,button.send:active,button.go:a
         </sc-if>
       </div>
       <div class="rv" style="border-bottom:1px solid rgba(255,255,255,0.1)">
-        <button type="button" class="faq-q" onClick="{{faq5.toggle}}" style="width:100%;background:none;border:none;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;text-align:right;font-family:var(--display);font-size:clamp(20px,2.2vw,24px);font-weight:800;color:#FFFFFF">
-          <span>כמה זמן לוקח עד שזה עובד?</span>
-          <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:400;flex-shrink:0">{{faq5.sign}}</span>
-        </button>
-        <sc-if value="{{faq5.open}}" hint-placeholder-val="{{false}}">
-          <p class="faq-a" style="font-size:19px;line-height:1.75;color:#D2D5DD;padding:0 0 28px;max-width:780px">אני עובד מהר. אוטומציה אחת או דף נחיתה מוכנים בדרך כלל תוך כמה ימים, וסוכן AI או אתר תוך שבוע עד שבועיים. לוח הזמנים המדויק מופיע בהצעת המחיר, ואתם רואים את ההתקדמות לאורך כל הדרך.</p>
-        </sc-if>
-      </div>
-      <div class="rv" style="border-bottom:1px solid rgba(255,255,255,0.1)">
         <button type="button" class="faq-q" onClick="{{faq4.toggle}}" style="width:100%;background:none;border:none;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;text-align:right;font-family:var(--display);font-size:clamp(20px,2.2vw,24px);font-weight:800;color:#FFFFFF">
           <span>מה קורה אחרי שהפרויקט נגמר?</span>
           <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:400;flex-shrink:0">{{faq4.sign}}</span>
@@ -1483,7 +1474,7 @@ class Component extends DCLogic {
       tab0: tabFor(0), tab1: tabFor(1), tab2: tabFor(2), tab3: tabFor(3), tab4: tabFor(4), tab5: tabFor(5), tab6: tabFor(6), tab7: tabFor(7),
       story0: this.state.story === 0, story1: this.state.story === 1, story2: this.state.story === 2, story3: this.state.story === 3, story4: this.state.story === 4, story5: this.state.story === 5, story6: this.state.story === 6, story7: this.state.story === 7,
       sv0: svFor(0), sv1: svFor(1), sv2: svFor(2), sv3: svFor(3),
-      faq0: faqFor(0), faq1: faqFor(1), faq2: faqFor(2), faq3: faqFor(3), faq4: faqFor(4), faq5: faqFor(5),
+      faq0: faqFor(0), faq1: faqFor(1), faq2: faqFor(2), faq3: faqFor(3), faq4: faqFor(4),
       useEx0: useEx(0), useEx1: useEx(1), useEx2: useEx(2),
       desc: this.state.desc,
       setDesc: (e) => this.setState({ desc: e.target.value }),
